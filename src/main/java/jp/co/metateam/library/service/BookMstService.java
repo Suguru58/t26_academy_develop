@@ -43,7 +43,15 @@ public class BookMstService {
         return bookMstDtoList;
     }
     
+    @Transactional
+
+    public void save(BookMstDto bookMstdto) {
+
+        BookMst bookMst = new BookMst();
+        //画面の入力をコピー
+        bookMst.setTitle(bookMstdto.getTitle());
+        bookMst.setIsbn(bookMstdto.getIsbn());
+        //DBに保存
+        bookMstRepository.save(bookMst);
+    }
 }
-
-
-
