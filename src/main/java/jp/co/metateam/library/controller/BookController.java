@@ -51,18 +51,15 @@ public class BookController {
 
         return "book/add";
     }
-    
-    
+
     @PostMapping("/book/add")
-     public String add(@ModelAttribute BookMstDto bookMstDto) {
+    public String add(@ModelAttribute BookMstDto bookMstDto) {
 
-    // サービスに「保存して」と頼む
-    bookMstService.save (bookMstDto);
+        // サービスに「保存して」と頼む
+        bookMstService.save(bookMstDto);
 
-    // 保存後は一覧画面へ
-    return "redirect:/book/index";
-}
-
+        // 保存後は一覧画面へ
+        return "redirect:/book/index";
     }
 
-
+}

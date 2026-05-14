@@ -19,12 +19,12 @@ import jp.co.metateam.library.repository.BookMstRepository;
 public class BookMstService {
 
     private final BookMstRepository bookMstRepository;
-    
+
     @Autowired
-    public BookMstService(BookMstRepository bookMstRepository){
+    public BookMstService(BookMstRepository bookMstRepository) {
         this.bookMstRepository = bookMstRepository;
     }
-    
+
     public List<BookMstDto> findAvailableWithStockCount() {
         List<BookMst> books = this.bookMstRepository.findLimitedBook();
         List<BookMstDto> bookMstDtoList = new ArrayList<BookMstDto>();
@@ -38,20 +38,19 @@ public class BookMstService {
             bookMstDto.setIsbn(book.getIsbn());
             bookMstDto.setTitle(book.getTitle());
             bookMstDtoList.add(bookMstDto);
-        }
 
         return bookMstDtoList;
     }
-    
+
     @Transactional
 
     public void save(BookMstDto bookMstdto) {
 
         BookMst bookMst = new BookMst();
-        //画面の入力をコピー
+
         bookMst.setTitle(bookMstdto.getTitle());
         bookMst.setIsbn(bookMstdto.getIsbn());
-        //DBに保存
+        // DBに保存
         bookMstRepository.save(bookMst);
     }
 }
